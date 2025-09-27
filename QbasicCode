@@ -1,0 +1,239 @@
+
+DECLARE SUB ex () 
+DECLARE SUB dis ()
+ CLS 
+PRINT STRING$(32, "=")
+ PRINT TAB(9); "INTEREST DETAILS"
+ PRINT STRING$(32, "=") PRINT STRING$(32, "-")
+ PRINT "1. Add Record" 
+PRINT "2. Display Record"
+ PRINT "3. Delete Record" 
+PRINT "4. Edit Record" 
+PRINT "5. Search Record"
+ PRINT "6. Exit" 
+PRINT STRING$(32, "-")
+ INPUT "Enter your choice (1/2/3/4/5/6)", CH 
+IF CH = 1 THEN 
+CALL ad
+ ELSEIF CH = 2 THEN
+CALL dis
+ELSE IF CH = 3 THEN
+CALL del
+ELSE IF CH = 4 THEN
+CALL ed
+ELSE IF CH = 5 THEN
+CALL sear
+ELSE CH = 6
+CALL ex
+END IF
+
+SUB ad
+OPEN "interest.txt" FOR APPEND AS #1
+CLS
+DO
+PRINT STRING$(60, "=")
+PRINT TAB(21); "ADD RECORD"
+PRINT STRING$(60, "=")
+PRINT STRING$(60, "-")
+INPUT "Name of the account holder"; names
+INPUT "Date of birth (mm/dd/yyyy)"; dob$
+INPUT "Enter account number"; no
+INPUT "Principal Invested"; P
+INPUT "Time in years"; t
+INPUT "Rate of interest"; r
+INPUT "Type of interest (Compound Interest/ Simple Interest)"; is
+WRITE #1, names, dob$, no, P, t, r, is
+INPUT "Do you want to continue (Y/N):", CH$
+LOOP WHILE UCASES(CH$) = "Y"
+PRINT STRING$(60, "-")
+CLOSE #1
+INPUT "Do you want to go to the main screen (Y/N): ", H$
+IF H$ = "Y" THEN
+CALL MAIN
+ELSE
+CALL ex
+END IF
+END
+END SUB
+
+SUB del
+OPEN "interest.txt" FOR INPUT AS #1
+OPEN "temp.txt" FOR OUTPUT AS #2
+CLS
+PRINT STRING$(60, "=")
+PRINT TAB(21); "Delete Record"
+PRINT STRING$(60, "=")
+PRINT STRING$(60, "-")
+INPUT "The name of the account holder, whose record is to be deleted"; n$
+DO UNTIL EOF (1)
+INPUT #1, names, dob$, no, P, t, r, is
+IF UCASE$(n$) = UCASE$(names$) THEN
+PRINT "The record has been deleted !!"
+EXIT DO
+ELSE
+WRITE #2, names, dob$, no, P, t, r, is
+END IF
+LOOP
+PRINT STRING$(60, "-")
+CLOSE #1, #2
+KILL "interest.txt"
+NAME "temp.txt" AS "interest.txt"
+IF UCASE$(n$) <> UCASE$(names$) THEN
+PRINT "RECORD NOT FOUND !!"
+END IF
+INPUT "Do you want to go to the main screen (Y/N) "; CH$
+IF CH$ = "Y" THEN
+CALL MAIN
+ELSE
+CALL ex
+END IF
+END
+END SUB
+ 
+
+SUB dis
+OPEN "interest.txt" FOR INPUT AS #1
+CLS
+PRINT STRING$(60, "=")
+PRINT TAB(21); "Display RECORD"
+PRINT STRING$(60, "=")
+DO UNTIL EOF (1)
+PRINT STRING$(60, "-")
+INPUT #1, names, dob$, no, P, t, r, is
+PRINT "Account holder's name:"; names
+PRINT "Date of Birth:"; dob$
+PRINT "Account number:"; no
+PRINT "Principal Invested"; P
+PRINT "Time n years:"; t
+PRINT "Rate:"; r
+PRINT "Type of interest:"; is
+LOOP
+PRINT STRING$(60, "-")
+CLOSE #1
+INPUT "Do you want to go to the main screen (Y/N): "; CH$
+IF CH$ = "Y" THEN
+CALL MAIN
+ELSE
+CALL ex
+END IF
+END
+END SUB
+
+SUB ed
+OPEN "interest.txt" FOR INPUT AS #1
+OPEN "temp.txt" FOR OUTPUT AS #2
+CLS
+PRINT STRING$(60, "=")
+PRINT TAB(21); "Edit Record"
+PRINT STRING$(60, "=")
+PRINT STRING$(60, "-")
+INPUT "The name of the account holder, whose record it to be edited"; n$
+DO UNTIL EOF (1)
+INPUT #1, names, dobs, no, P, t, r, is
+IF UCASE$(names$) <> UCASE$(n$) THEN
+WRITE #2, names, dobs, no, P, t, r, is
+ELSE
+INPUT "Account holder's name:", name$
+INPUT "Date of birth (mm/dd/yyyy):", dob$
+INPUT "Enter account number:", no
+INPUT "Principal Invested:", P
+INPUT "Time in years:", t
+INPUT "Rate of interest:", r
+INPUT "Type of interest (Compound Interest/ Simple Interest):", is
+WRITE #2, names, dob$, no, P, t, r, is
+END IF
+LOOP
+CLOSE #1, #2
+IF UCASE$(n$) <> UCASE$(names$) THEN
+PRINT "RECORD NOT FOUND !!"
+END IF
+KILL "interest.txt"
+NAME "temp.txt" AS "interest.txt"
+
+INPUT "Do you want to go to the main screen (Y/N): "; CH$
+IF CH$ = "Y" THEN
+CALL MAIN
+ELSE
+CALL ex
+END IF
+END
+END SUB
+SUB ex
+PRINT "Thank you for using the application !!, This is the end to the file."
+END SUB
+
+SUB MAIN
+CLS
+PRINT STRING$(32, "=")
+PRINT TAB(9); "INTEREST DETAILS"
+PRINT STRING$(32, "=")
+PRINT STRING$(32, "-")
+PRINT "1. Add Record"
+PRINT "2. Display Record"
+PRINT "3. Delete Record"
+PRINT "4. Edit Record"
+PRINT "5. Search Record"
+PRINT "6. Exit"
+PRINT STRING$(32, "-")
+INPUT "Enter your choice (1/2/3/4/5/6)", CH
+IF CH = 1 THEN
+CALL ad
+ELSEIF CH = 2 THEN
+CALL dis
+ELSEIF CH = 3 THEN
+CALL del
+ELSEIF CH = 4 THEN
+CALL ed
+ELSEIF CH = 5 THEN
+CALL sear
+ELSE CH = 6
+CALL ex
+END IF
+END SUB
+
+SUB sear
+OPEN "interest.txt" FOR INPUT AS #1
+CLS
+PRINT STRING$(60, "=")
+PRINT TAB(21); "SEARCH RECORD"
+PRINT STRING$(60, "=")
+INPUT "Enter the name of account holder:", n$
+DO WHILE NOT EOF (1)
+PRINT STRING$(60, "-")
+INPUT #1, names, dob$, no, P, t, r, is
+IF UCASE$(n$) = UCASE$(names$) THEN
+PRINT "Account holder's name:"; names
+PRINT "Date of Birth:"; dob$
+PRINT "Account number:"; no
+PRINT "Principal Invested"; P
+PRINT "Time n years:"; t
+PRINT "Rate:"; r
+PRINT "Type of interest:"; is
+
+END IF
+LOOP
+PRINT STRING$(60, "-")
+CLOSE #1
+IF UCASE$(n$) <> UCASE$(names$) THEN
+PRINT "RECORD NOT FOUND !!"
+END IF
+INPUT "Do you want to go to the main screen (Y/N): "; CH$
+IF CH$ = "Y" THEN
+CALL MAIN
+ELSE
+CALL ex
+END IF
+END
+END SUB
+
+
+
+
+
+
+
+
+
+
+
+
